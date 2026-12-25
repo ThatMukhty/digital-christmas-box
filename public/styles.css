@@ -1,1 +1,33 @@
-
+:root{color-scheme:dark;--navy:#0B1220;--card:#131D31;--cream:#F8F5F0;--red:#C1121F;--gold:#D4AF37}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--navy);color:var(--cream);font:16px/1.55 Inter,system-ui,sans-serif}
+main{max-width:480px;margin:auto;padding:28px 20px calc(48px + env(safe-area-inset-bottom))}
+h1{font:700 2rem/1.18 'Playfair Display',Georgia,serif;text-align:center;margin:20px 0 12px}
+section>p{text-align:center}
+.envelope{position:relative;width:96px;height:62px;margin:auto;background:var(--card);border:1.5px solid var(--gold);overflow:hidden}
+.envelope::before{content:"";position:absolute;width:68px;height:68px;left:13px;top:-50px;border:1.5px solid var(--gold);transform:rotate(45deg)}
+.envelope i{position:absolute;width:20px;height:20px;border-radius:50%;background:var(--red);left:37px;top:28px}
+label,legend{display:block;font-weight:600;margin:18px 0 6px}
+input,textarea{width:100%;padding:14px;font:inherit;color:var(--cream);background:var(--card);border:1px solid #D4AF3766;border-radius:8px}
+textarea{resize:vertical}
+small{display:block;text-align:right;color:var(--gold)}
+button,.btn{display:block;width:100%;margin-top:12px;padding:14px;font:700 1rem Inter,system-ui,sans-serif;text-align:center;text-decoration:none;color:var(--cream);background:var(--red);border:1px solid var(--red);border-radius:8px;cursor:pointer}
+.ghost{background:transparent;border-color:var(--gold)}
+button:disabled{opacity:.55}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{margin:0;font-weight:400;position:relative}
+.chips input{position:absolute;opacity:0}
+.chips span{display:block;padding:8px 14px;border:1px solid #D4AF3766;border-radius:99px}
+.chips input:checked+span{background:var(--gold);color:var(--navy);font-weight:700}
+.chips input:focus-visible+span{outline:3px solid var(--cream)}
+article{background:var(--cream);color:var(--navy);border-top:6px solid var(--red);border-radius:4px 4px 12px 12px;padding:18px;margin-top:20px}
+article .msg{font:600 1.2rem/1.45 'Playfair Display',Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0}
+article .gift{font-weight:700;color:var(--red)}
+article .ghost{color:var(--navy)}
+#status{text-align:center;color:var(--gold);min-height:1.5em}
+dialog{width:min(420px,92vw);background:var(--card);color:var(--cream);border:1px solid var(--gold);border-radius:12px;padding:16px;text-align:center}
+dialog::backdrop{background:#0B1220e6}
+dialog img{width:100%;height:auto}

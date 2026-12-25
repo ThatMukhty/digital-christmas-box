@@ -1,1 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1220">
+  <title>Digital Christmas Box</title>
+  <meta name="description" content="Drop an unsigned message and a virtual gift. Or create your own box in seconds.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://digital-christmas-box.vercel.app/">
+  <meta property="og:title" content="Digital Christmas Box: leave me an anonymous note">
+  <meta property="og:description" content="Drop an unsigned message and a virtual gift. Or create your own box in seconds.">
+  <meta property="og:image" content="https://YOUR-DOMAIN.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Digital Christmas Box: leave me an anonymous note">
+  <meta name="twitter:description" content="Drop an unsigned message and a virtual gift. Or create your own box in seconds.">
+  <meta name="twitter:image" content="https://YOUR-DOMAIN.vercel.app/og-image.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <div class="envelope" aria-hidden="true"><i></i></div>
+    <noscript>Please enable JavaScript to use your Christmas Box.</noscript>
 
+    <section id="home" hidden>
+      <h1>Open a box. Get the notes nobody signs.</h1>
+      <p>Put your link on X and let people slip in anonymous messages. No account needed.</p>
+      <form id="create-form">
+        <label for="name">Your name or X handle</label>
+        <input id="name" maxlength="30" placeholder="mukty" autocomplete="off" required>
+        <button>Create my box</button>
+      </form>
+      <a id="saved" class="btn ghost" hidden>Open my inbox</a>
+    </section>
+
+    <section id="created" hidden>
+      <h1>Your box is ready</h1>
+      <p><strong>Save your inbox link now.</strong> It is the only way back to your notes, and X’s browser may forget it.</p>
+      <label for="share-link">Public link, for your bio or a tweet</label>
+      <input id="share-link" readonly>
+      <button data-copy="share-link">Copy public link</button>
+      <label for="inbox-link">Private inbox link, never post this</label>
+      <input id="inbox-link" readonly>
+      <button data-copy="inbox-link" class="ghost">Copy inbox link</button>
+      <a id="post-box" class="btn ghost" target="_blank" rel="noopener">Share on X</a>
+      <a id="go-inbox" class="btn ghost">Open my inbox</a>
+    </section>
+
+    <section id="send" hidden>
+      <h1 id="send-title">Leave a note</h1>
+      <p>Your name is not attached to the note.</p>
+      <form id="send-form">
+        <fieldset><legend>Add a gift (optional)</legend><div class="chips">
+          <label><input type="radio" name="gift" value="2027 Bailout"><span>2027 Bailout</span></label>
+          <label><input type="radio" name="gift" value="Honest Confession"><span>Honest Confession</span></label>
+          <label><input type="radio" name="gift" value="Jollof Pass"><span>Jollof Pass</span></label>
+          <label><input type="radio" name="gift" value="Late-Night Call"><span>Late-Night Call</span></label>
+          <label><input type="radio" name="gift" value="Good Vibes"><span>Good Vibes</span></label>
+          <label><input type="radio" name="gift" value="Unfiltered Roast"><span>Unfiltered Roast</span></label>
+        </div></fieldset>
+        <label for="message">Your message</label>
+        <textarea id="message" maxlength="280" rows="5" required></textarea>
+        <small id="count">0 / 280</small>
+        <button>Send note</button>
+      </form>
+    </section>
+
+    <section id="sent" hidden>
+      <h1>Your note is in the box</h1>
+      <p>Now see what people will say to you.</p>
+      <a class="btn" href="/">Create your own box</a>
+    </section>
+
+    <section id="inbox" hidden>
+      <h1 id="inbox-title">Your inbox</h1>
+      <button id="copy-public">Copy my public link</button>
+      <button id="refresh" class="ghost">Refresh notes</button>
+      <div id="notes"></div>
+    </section>
+
+    <p id="status" role="status"></p>
+  </main>
+
+  <dialog id="preview">
+    <img id="card-img" alt="Your X card">
+    <p>If saving fails inside X, press and hold the image.</p>
+    <button id="card-share" hidden>Save or share image</button>
+    <a id="card-download" class="btn ghost" download="christmas-note.png">Download PNG</a>
+    <button id="card-close" class="ghost">Close</button>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>
